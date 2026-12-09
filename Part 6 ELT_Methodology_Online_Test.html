@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELT Methodology — Online Test (100 Questions)</title>
+<style>
+  :root{
+    --bg:#f2f4fa; --card:#ffffff; --ink:#1e2433; --muted:#6b7280;
+    --accent:#4f46e5; --accent-soft:#eef0ff; --accent-border:#c7cbfa;
+    --ok:#16a34a; --ok-soft:#e9f9ef; --bad:#dc2626;
+    --tf:#b45309; --tf-soft:#fdf3e3; --ms:#0f766e; --ms-soft:#e6f7f4;
+    --line:#e5e8f0; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55; font-size:16px;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 16px;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+  }
+  .hrow{display:flex; align-items:center; gap:14px; padding:12px 0;}
+  .hbrand{font-weight:700; font-size:15px; letter-spacing:.2px; white-space:nowrap;}
+  .hbrand span{color:var(--accent);}
+  .hprog{flex:1; min-width:80px;}
+  .hbar{height:8px; background:#e8eaf3; border-radius:99px; overflow:hidden;}
+  .hbar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#6366f1,#4f46e5); border-radius:99px; transition:width .25s;}
+  .hcount{font-size:12.5px; color:var(--muted); margin-top:3px; text-align:right;}
+  .btn{
+    display:inline-block; border:none; cursor:pointer; font:inherit; font-weight:600;
+    border-radius:10px; padding:10px 18px; transition:transform .06s, box-shadow .15s, background .15s;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:0 4px 14px rgba(79,70,229,.28);}
+  .btn-primary:hover{background:#4338ca;}
+  .btn-ghost{background:#fff; color:var(--ink); border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:#c9cede; background:#fafbff;}
+  .btn-soft{background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-border);}
+  .btn-soft:hover{background:#e3e6ff;}
+  .btn[disabled]{opacity:.45; cursor:not-allowed;}
+  .btn-sm{padding:7px 13px; font-size:13.5px; border-radius:9px;}
+
+  /* ---------- start screen ---------- */
+  .hero{padding:44px 0 10px;}
+  .hero-card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:34px 32px; box-shadow:0 10px 30px rgba(30,36,51,.06);
+  }
+  .kicker{color:var(--accent); font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:1.4px;}
+  h1{font-size:30px; line-height:1.2; margin:8px 0 10px;}
+  .lede{color:var(--muted); font-size:16.5px; max-width:640px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 4px;}
+  .chip{background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-border); font-size:13px; font-weight:600; padding:5px 12px; border-radius:99px;}
+  .rules{margin:22px 0 6px; display:grid; gap:10px;}
+  .rule{display:flex; gap:12px; align-items:flex-start; background:#f8f9fd; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:14.5px;}
+  .rule b{color:var(--ink);}
+  .dot{flex:0 0 auto; width:26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#fff; margin-top:1px;}
+  .topics-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:18px 0 4px;}
+  .topic-line{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; background:#f8f9fd; border:1px solid var(--line); padding:8px 12px; border-radius:10px;}
+  .topic-line em{font-style:normal; color:var(--muted); white-space:nowrap;}
+  .start-row{margin-top:24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .start-note{font-size:13px; color:var(--muted);}
+
+  /* ---------- section pills ---------- */
+  .pills{display:flex; gap:8px; overflow-x:auto; padding:12px 0 10px; scrollbar-width:thin;}
+  .pill{
+    flex:0 0 auto; border:1px solid var(--line); background:#fff; border-radius:99px;
+    padding:7px 14px; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; font-family:inherit;
+    display:flex; gap:7px; align-items:center; transition:all .15s;
+  }
+  .pill small{font-weight:600; font-size:11.5px; opacity:.8;}
+  .pill:hover{border-color:#c9cede;}
+  .pill.active{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .pill.done:not(.active){background:var(--ok-soft); border-color:#bfe8cd; color:var(--ok);}
+
+  /* ---------- questions ---------- */
+  .sec-head{margin:14px 0 4px;}
+  .sec-head .kicker{font-size:12px;}
+  h2{font-size:23px; margin:4px 0 2px;}
+  .sec-sub{color:var(--muted); font-size:14px; margin-bottom:14px;}
+  .qcard{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 22px; margin-bottom:14px; box-shadow:0 2px 8px rgba(30,36,51,.04);
+  }
+  .qtop{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;}
+  .qnum{font-weight:800; font-size:14px; color:var(--accent); background:var(--accent-soft); border-radius:8px; padding:3px 10px;}
+  .qtype{font-size:11.5px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; padding:3px 10px; border-radius:99px;}
+  .qtype.mcq{background:var(--accent-soft); color:var(--accent);}
+  .qtype.tf{background:var(--tf-soft); color:var(--tf);}
+  .qtype.ms{background:var(--ms-soft); color:var(--ms);}
+  .qtopic{font-size:12px; color:var(--muted); margin-left:auto;}
+  .qtext{font-size:16.5px; font-weight:600; margin-bottom:6px;}
+  .qhint{font-size:13px; color:var(--ms); font-weight:600; margin-bottom:8px;}
+  .opts{display:grid; gap:8px; margin-top:10px;}
+  .opt{
+    display:flex; gap:12px; align-items:flex-start; border:1.5px solid var(--line); border-radius:11px;
+    padding:11px 14px; cursor:pointer; transition:border-color .12s, background .12s; background:#fff;
+  }
+  .opt:hover{border-color:#b9bfda; background:#fafbff;}
+  .opt input{position:absolute; opacity:0; pointer-events:none;}
+  .mark{
+    flex:0 0 auto; width:24px; height:24px; border-radius:50%; border:2px solid #c3c8d8;
+    display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:#8a90a3;
+    margin-top:1px; transition:all .12s; background:#fff;
+  }
+  .opt.square .mark{border-radius:7px;}
+  .opt-text{font-size:15px; padding-top:1px;}
+  .opt.sel{border-color:var(--accent); background:var(--accent-soft);}
+  .opt.sel .mark{border-color:var(--accent); background:var(--accent); color:#fff;}
+  .opt.sel.ms-opt{border-color:var(--ms); background:var(--ms-soft);}
+  .opt.sel.ms-opt .mark{border-color:var(--ms); background:var(--ms);}
+
+  /* ---------- footer nav ---------- */
+  .navbar{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    margin:18px 0 40px; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:14px 18px;
+  }
+  .nav-info{font-size:13.5px; color:var(--muted); text-align:center;}
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(20,24,40,.55); z-index:100;
+    display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  .overlay.show{display:flex;}
+  .modal{background:#fff; border-radius:18px; max-width:460px; width:100%; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,.25);}
+  .modal h3{font-size:20px; margin-bottom:8px;}
+  .modal p{color:var(--muted); font-size:14.5px; margin-bottom:20px;}
+  .modal .mrow{display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;}
+
+  /* ---------- results ---------- */
+  .result-hero{
+    background:var(--card); border:1px solid var(--line); border-radius:20px; padding:30px 32px;
+    display:flex; gap:28px; align-items:center; flex-wrap:wrap; box-shadow:0 10px 30px rgba(30,36,51,.06);
+    margin-top:26px;
+  }
+  .ring{position:relative; width:150px; height:150px; flex:0 0 auto;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .ring-label{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .ring .big{font-size:30px; font-weight:800; line-height:1;}
+  .ring .small{font-size:12px; color:var(--muted); margin-top:4px;}
+  .result-meta{flex:1; min-width:240px;}
+  .band{display:inline-block; font-weight:800; font-size:14px; padding:5px 14px; border-radius:99px; margin-bottom:10px;}
+  .band.b-excellent{background:var(--ok-soft); color:var(--ok);}
+  .band.b-good{background:#e8f1fe; color:#1d4ed8;}
+  .band.b-satisfactory{background:var(--tf-soft); color:var(--tf);}
+  .band.b-review{background:#fdeaea; color:var(--bad);}
+  .result-meta h2{margin-bottom:6px;}
+  .result-meta p{color:var(--muted); font-size:14.5px;}
+  .result-stats{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+  .stat{background:#f8f9fd; border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-size:13px;}
+  .stat b{font-size:15px;}
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin-top:16px;}
+  .panel h3{font-size:17px; margin-bottom:14px;}
+  .brow{display:grid; grid-template-columns:minmax(150px,1.3fr) auto 1fr; gap:12px; align-items:center; padding:9px 0; border-bottom:1px dashed var(--line); font-size:14px;}
+  .brow:last-child{border-bottom:none;}
+  .brow .blabel b{display:block; font-size:14px;}
+  .brow .blabel small{color:var(--muted); font-size:12px;}
+  .bscore{font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .bbar{height:9px; background:#eceef5; border-radius:99px; overflow:hidden; min-width:70px;}
+  .bbar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#818cf8,#4f46e5);}
+  .bbar i.low{background:linear-gradient(90deg,#fca5a5,#dc2626);}
+  .bbar i.mid{background:linear-gradient(90deg,#fcd34d,#d97706);}
+  .bbar i.high{background:linear-gradient(90deg,#86efac,#16a34a);}
+  .result-actions{display:flex; gap:12px; margin:22px 0 46px; flex-wrap:wrap;}
+  footer{padding:20px 0 34px; color:var(--muted); font-size:12.5px; text-align:center;}
+
+  .hidden{display:none !important;}
+  @media (max-width:640px){
+    h1{font-size:24px;}
+    .hero-card{padding:24px 20px;}
+    .topics-grid{grid-template-columns:1fr;}
+    .qcard{padding:16px;}
+    .qtopic{display:none;}
+    .brow{grid-template-columns:1fr auto; }
+    .brow .bbar{grid-column:1 / -1;}
+    .hbrand{display:none;}
+    .result-hero{padding:22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <div class="hbrand">ELT Methodology <span>· Online Test</span></div>
+      <div class="hprog">
+        <div class="hbar"><i id="hbar-fill"></i></div>
+      </div>
+      <div class="hcount" id="hcount">0 / 100 answered</div>
+      <button class="btn btn-soft btn-sm hidden" id="btn-finish-top" type="button">Finish test</button>
+    </div>
+    <div class="pills hidden" id="pills"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- START -->
+  <section id="screen-start">
+    <div class="hero">
+      <div class="hero-card">
+        <div class="kicker">Final assessment · English</div>
+        <h1>English Language Teaching Methodology:<br>SLA, Modern Approaches, TBLT &amp; Game-Based Learning</h1>
+        <p class="lede">A 100-question online test based on the course materials: SLA hypotheses, form-focused instruction and the Lexical Approach, Cognitive Grammar, the nature of vocabulary and grammar, TBLT, and all five chapters on games, gamification and motivation.</p>
+        <div class="chips">
+          <span class="chip">100 questions</span>
+          <span class="chip">7 sections</span>
+          <span class="chip">100 points maximum</span>
+          <span class="chip">No time limit</span>
+        </div>
+        <div class="rules">
+          <div class="rule"><span class="dot" style="background:var(--accent)">A</span><div><b>Multiple choice (70 questions).</b> Choose one correct answer out of four. 1 point for a correct answer.</div></div>
+          <div class="rule"><span class="dot" style="background:var(--tf)">T</span><div><b>True / False (15 questions).</b> Decide whether the statement matches the course materials. 1 point for a correct answer.</div></div>
+          <div class="rule"><span class="dot" style="background:var(--ms)">✓</span><div><b>Multiple answers (15 questions).</b> Select <u>all</u> correct options. You get 1 point only if your selection is exactly right — no partial credit.</div></div>
+          <div class="rule"><span class="dot" style="background:#64748b">i</span><div>Answer options are shuffled on every attempt. You can move between sections freely and change answers before finishing. Unanswered questions score 0.</div></div>
+        </div>
+        <div class="topics-grid" id="topics-grid"></div>
+        <div class="start-row">
+          <button class="btn btn-primary" id="btn-start" type="button" style="font-size:17px; padding:13px 30px;">Start the test →</button>
+          <span class="start-note">Your result: total score out of 100 + a breakdown by topic.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEST -->
+  <section id="screen-test" class="hidden">
+    <div class="sec-head">
+      <div class="kicker" id="sec-kicker"></div>
+      <h2 id="sec-title"></h2>
+      <div class="sec-sub" id="sec-sub"></div>
+    </div>
+    <div id="questions"></div>
+    <div class="navbar">
+      <button class="btn btn-ghost" id="btn-prev" type="button">← Previous</button>
+      <div class="nav-info" id="nav-info"></div>
+      <button class="btn btn-primary" id="btn-next" type="button">Next section →</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" class="hidden">
+    <div class="result-hero">
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="62" fill="none" stroke="#eceef5" stroke-width="13"/>
+          <circle id="ring-fill" cx="75" cy="75" r="62" fill="none" stroke="#4f46e5" stroke-width="13"
+                  stroke-linecap="round" stroke-dasharray="0 389.6"/>
+        </svg>
+        <div class="ring-label">
+          <div class="big" id="res-score">0</div>
+          <div class="small">out of 100</div>
+        </div>
+      </div>
+      <div class="result-meta">
+        <span class="band" id="res-band"></span>
+        <h2 id="res-title">Your result</h2>
+        <p id="res-msg"></p>
+        <div class="result-stats" id="res-stats"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Breakdown by topic</h3>
+      <div id="breakdown-topics"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Breakdown by question format</h3>
+      <div id="breakdown-types"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" id="btn-retake" type="button">↻ Retake the test</button>
+      <button class="btn btn-ghost" id="btn-home" type="button">Back to start page</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>Based on the course materials · Parts 1–5 · Prepared for independent study</footer>
+
+<!-- FINISH MODAL -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <h3>Finish the test?</h3>
+    <p id="modal-text"></p>
+    <div class="mrow">
+      <button class="btn btn-ghost" id="btn-modal-back" type="button">Keep answering</button>
+      <button class="btn btn-primary" id="btn-modal-finish" type="button">Finish anyway</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= DATA ================= */
+const QUESTIONS = [{"id":1,"topic":"p1","type":"mcq","q":"According to Krashen's Input Hypothesis, language acquisition happens when learners…","options":["understand messages slightly above their current level","memorise grammar charts and recall them while speaking","consciously analyse every new structure before using it","translate difficult texts with constant dictionary support"],"answer":0},{"id":2,"topic":"p1","type":"mcq","q":"In Schmidt's Noticing Hypothesis, 'intake' is…","options":["the part of input that is noticed and processed","the whole mass of language surrounding the learner","the output that learners produce under pressure","the rules that learners memorise before speaking"],"answer":0},{"id":3,"topic":"p1","type":"mcq","q":"What is Krashen's main conclusion about conscious 'learning'?","options":["It never turns into subconscious 'acquisition'","It gradually becomes natural 'acquisition'","It speeds up the process of 'acquisition'","It replaces 'acquisition' in adult learners"],"answer":0},{"id":4,"topic":"p1","type":"tf","q":"According to Krashen, conscious learning of rules gradually turns into subconscious acquisition.","options":["True","False"],"answer":1},{"id":5,"topic":"p1","type":"mcq","q":"Which condition is NOT required for Krashen's Monitor to function?","options":["A relaxed, low-anxiety classroom climate","Plenty of time to check the utterance","Focus on the form rather than meaning","Perfect knowledge of the grammar rule"],"answer":0},{"id":6,"topic":"p1","type":"mcq","q":"In Krashen's framework, the 'affective filter' is…","options":["an emotional barrier that blocks acquisition","a mental editor that checks every utterance","a teaching technique for lowering stress","a filter that selects comprehensible input"],"answer":0},{"id":7,"topic":"p1","type":"ms","q":"Which of the following are the three functions of output described by Merrill Swain?","options":["The noticing / trigger function","The hypothesis-testing function","The metalinguistic function","The affective-filter function","The monitor-editing function"],"answer":[0,1,2]},{"id":8,"topic":"p1","type":"mcq","q":"What observation led Merrill Swain to propose the Output Hypothesis?","options":["Immersed learners still made grammatical errors when speaking","Immersed learners learned grammar faster than classroom students","Learners with rich input refused to communicate with natives","Learners who studied rules spoke more accurately than listeners"],"answer":0},{"id":9,"topic":"p1","type":"mcq","q":"Swain's term 'Pushed Output' refers to situations where learners…","options":["are stretched to produce language beyond their comfort zone","are pushed to listen to faster and more complex recordings","are required to memorise longer lists of grammar rules","are encouraged to repeat the teacher's models chorally"],"answer":0},{"id":10,"topic":"p1","type":"mcq","q":"A learner thinks: 'I know what I want to say, but not how to say it grammatically.' Which output function does this illustrate?","options":["The noticing (trigger) function","The hypothesis-testing function","The metalinguistic function","The comprehensible-input function"],"answer":0},{"id":11,"topic":"p1","type":"tf","q":"Schmidt's diary study in Brazil showed that he began using new Portuguese forms only after consciously noticing them.","options":["True","False"],"answer":0},{"id":12,"topic":"p1","type":"mcq","q":"Which exchange is an example of Long's 'negotiation of meaning'?","options":["A listener asks 'What do you mean?' and the speaker paraphrases","A teacher explains a rule and the class copies it into notebooks","A student repeats a dialogue aloud until it sounds native-like","A learner reads a graded text and answers comprehension questions"],"answer":0},{"id":13,"topic":"p1","type":"mcq","q":"In Long's distinction, 'Focus on Form' (FonF) means that attention to grammar…","options":["occurs briefly inside meaningful communication","is planned as a separate lesson on one rule","is avoided so that fluency is not disturbed","comes before any communicative activity"],"answer":0},{"id":14,"topic":"p1","type":"ms","q":"Which techniques does the material recommend for stimulating 'noticing' in class?","options":["Text enhancement: highlighting target forms in bold or colour","Dictogloss: listening to a text and reconstructing it in pairs","Contrasting two sentences and asking students to find the difference","Translating a rule chart into the learners' native language","Memorising a dialogue by heart before any comprehension work"],"answer":[0,1,2]},{"id":15,"topic":"p2","type":"mcq","q":"Which activity is an example of ISOLATED form-focused instruction?","options":["Transforming twenty bare infinitives into past simple forms","Asking classmates about their weekend and reporting back","Planning a trip while the teacher recasts errors briefly","Discussing a film with quick correction of tricky forms"],"answer":0},{"id":16,"topic":"p2","type":"mcq","q":"What is a stated limitation of integrated form-focused instruction?","options":["Learners may overlook the form if feedback is too implicit","Learners cannot see how grammar creates meaning in context","It prevents learners from doing any communicative tasks","It makes discrete-point testing of rules almost impossible"],"answer":0},{"id":17,"topic":"p2","type":"mcq","q":"Michael Lewis claimed that language consists of…","options":["grammaticalised lexis, not lexicalised grammar","lexicalised grammar, not grammaticalised lexis","universal rules filled with individual words","syntax patterns translated from the first language"],"answer":0},{"id":18,"topic":"p2","type":"tf","q":"In Cognitive Grammar, 'construal' means the ability to conceptualise the same objective situation in different ways.","options":["True","False"],"answer":0},{"id":19,"topic":"p2","type":"mcq","q":"Why can delexicalised verbs (have, take, get, make, do) not be taught in isolation?","options":["Their meaning depends on the nouns they partner with","They are too rare to appear in authentic materials","They carry complex meanings that confuse beginners","They belong to informal speech and are rarely used"],"answer":0},{"id":20,"topic":"p2","type":"mcq","q":"In the Lexical Approach, 'by the way' and 'upside down' are examples of…","options":["polywords: fixed units functioning like single words","collocations: words that frequently co-occur together","institutionalised utterances with pragmatic functions","delexicalised verbs combined with abstract nouns"],"answer":0},{"id":21,"topic":"p2","type":"ms","q":"Which of the following belong to the four types of lexical items in the Lexical Approach?","options":["Polywords — fixed units acting as words","Collocations — predictable co-occurrences","Institutionalised utterances — set phrases","Trajector–landmark pairs — focal alignments","Image schemas — skeletal spatial blueprints","Interlanguage rules — temporary learner logic"],"answer":[0,1,2]},{"id":22,"topic":"p2","type":"mcq","q":"Which pair shows correct English collocations as taught in the material?","options":["heavy rain / make a mistake","strong rain / do a mistake","heavy rain / do a mistake","strong rain / make a mistake"],"answer":0},{"id":23,"topic":"p2","type":"mcq","q":"According to the material, teaching language through chunks boosts fluency because learners…","options":["use pre-assembled units instead of building each sentence anew","analyse the syntax of each sentence more carefully first","translate whole phrases from their native language faster","memorise more individual words in a shorter period of time"],"answer":0},{"id":24,"topic":"p2","type":"mcq","q":"The symbolic thesis of Cognitive Grammar states that…","options":["every grammatical unit pairs a form with a meaning","grammar is an autonomous system of arbitrary rules","syntax is acquired before any vocabulary is learned","rules exist independently of how language is used"],"answer":0},{"id":25,"topic":"p2","type":"ms","q":"According to the material, which mappings of physical image schemas onto time are correct?","options":["'In 2026' — a year as a 3D container of time","'On Monday' — a day as a flat surface of time","'At 5:00' — an hour as a precise point in time","'In Monday' — a day as a container of events","'At 2026' — a year as a point on a calendar"],"answer":[0,1,2]},{"id":26,"topic":"p2","type":"mcq","q":"After hearing 'in the box', 'in the room', 'in the car', the brain forms the abstract schema 'IN + [3D container]'. This illustrates…","options":["schematization in the usage-based model","the monitor checking forms before speech","negative transfer from the native language","fossilisation of a frequent grammatical error"],"answer":0},{"id":27,"topic":"p2","type":"mcq","q":"In 'Jack looks just like his father', why is 'his father' the Landmark?","options":["He is the established reference point for comparison","He is the new entity being assessed by the speaker","He is physically larger and more prominent than Jack","He performs the action described by the main verb"],"answer":0},{"id":28,"topic":"p2","type":"tf","q":"The term 'interlanguage' was coined by Michael Lewis as part of the Lexical Approach.","options":["True","False"],"answer":1},{"id":29,"topic":"p2","type":"mcq","q":"Why do we say 'in a movie' but 'on TV', according to the material?","options":["A movie is a 3D world; TV is a surface or signal","A movie is older media; TV is a newer technology","Movies use formal grammar; TV uses informal speech","Movies are fictional; TV programmes are always live"],"answer":0},{"id":30,"topic":"p2","type":"ms","q":"Which statements about L1 influence match the material?","options":["CLI is the modern term replacing 'L1 transfer' in SLA","Interlanguage is the learner's own evolving rule-based system","Interference is negative transfer that causes L2 errors","Positive transfer occurs when L1 and L2 structures differ","L1 influence disappears once learners reach B1 level"],"answer":[0,1,2]},{"id":31,"topic":"p3","type":"mcq","q":"Which situation is an example of INCIDENTAL vocabulary learning?","options":["Picking up 'boarding pass' during a real journey","Memorising twenty words with Quizlet flashcards","Writing new words with translations in a notebook","Doing word-formation exercises for a coming test"],"answer":0},{"id":32,"topic":"p3","type":"mcq","q":"According to research cited in the notes, what percentage of words in a text should be known for reliable incidental learning?","options":["About 95–98% of the words","About 80–85% of the words","About 70–75% of the words","About 50–60% of the words"],"answer":0},{"id":33,"topic":"p3","type":"tf","q":"According to the notes, declarative knowledge of a rule automatically turns into procedural knowledge after a few drills.","options":["True","False"],"answer":1},{"id":34,"topic":"p3","type":"mcq","q":"How many encounters with a word, spread over time, may be needed before it is reliably remembered?","options":["Roughly seven to twenty encounters","Roughly one to two encounters","Roughly forty to sixty encounters","Exactly one hundred encounters"],"answer":0},{"id":35,"topic":"p3","type":"mcq","q":"A student explains the Present Perfect rule perfectly but says 'I have seen him yesterday' in free speech. What does this show?","options":["Declarative knowledge has not become procedural","Procedural knowledge has replaced declarative","The student has never learned the rule at all","The rule was learned incidentally, not formally"],"answer":0},{"id":36,"topic":"p3","type":"ms","q":"Which ingredients build the bridge from 'knowing that' to 'knowing how' in grammar?","options":["Conscious noticing of forms in meaningful input","Careful practice followed by use under time pressure","Pushed output and repairing misunderstandings in talk","Memorising the rule again before every conversation","Translating grammar charts into the native language"],"answer":[0,1,2]},{"id":37,"topic":"p3","type":"mcq","q":"What did studies of immersion programmes reveal about learners who only communicate without attention to form?","options":["Fluent, confident speech with permanent grammatical weaknesses","Slow, hesitant speech with excellent grammatical accuracy","Rapid loss of fluency but strong explicit rule knowledge","Equal development of fluency, accuracy and complexity"],"answer":0},{"id":38,"topic":"p3","type":"mcq","q":"Why might a journalist choose 'The suspect was arrested' over 'The police arrested the suspect'?","options":["To spotlight the affected person and hide the agent","To make the sentence grammatically more correct","To show that the arrest happened a long time ago","To emphasise the police as the doer of the action"],"answer":0},{"id":39,"topic":"p3","type":"tf","q":"Adding a short noticing step to free reading turns pure incidental learning into guided learning.","options":["True","False"],"answer":0},{"id":40,"topic":"p3","type":"mcq","q":"Which classroom activity treats grammar as a PRODUCT rather than a choice?","options":["Rewriting isolated sentences from active into passive","Discussing why an author chose the passive in a headline","Reporting a crime where the doer of the action is unknown","Comparing two headlines and their different emphases"],"answer":0},{"id":41,"topic":"p3","type":"mcq","q":"Which remedy does the material recommend for the fragile form–meaning link created by flashcard study?","options":["Review at growing intervals and meet the word in real use","Re-read the word list once more on the same evening","Replace flashcards with longer lists of rarer words","Avoid meeting the word again until the next test"],"answer":0},{"id":42,"topic":"p3","type":"ms","q":"A methodologist analyses an exercise using the four questions from the notes. Which questions belong to this tool?","options":["Which type of knowledge does the exercise target?","Does it treat language as a product or a choice?","Is the learning intentional or incidental here?","How could this exercise be made stronger?","How many students will finish it within the time?","Which publisher's textbook contains this exercise?"],"answer":[0,1,2,3]},{"id":43,"topic":"p4","type":"mcq","q":"Which sequence describes the traditional PPP model?","options":["Presentation, Practice, Production","Pre-task, Planning, Presentation","Practice, Production, Presentation","Production, Practice, Presentation"],"answer":0},{"id":44,"topic":"p4","type":"mcq","q":"TBLT is best described as a branch of…","options":["Communicative Language Teaching with tasks at its centre","the Grammar-Translation Method with added speaking drills","the Audio-Lingual Method with longer pattern practice","Silent Way teaching with minimal teacher intervention"],"answer":0},{"id":45,"topic":"p4","type":"mcq","q":"What did Prabhu's Bangalore Project (1979–1984) demonstrate?","options":["Students learned better while solving non-linguistic problems","Students learned better through explicit grammar sequences","Students needed translation before any communicative work","Students progressed fastest with choral repetition drills"],"answer":0},{"id":46,"topic":"p4","type":"tf","q":"In a TBLT classroom, students learn the language in order to use it, rather than use it in order to learn it.","options":["True","False"],"answer":1},{"id":47,"topic":"p4","type":"mcq","q":"Which scholar offered the practical framework 'pre-task, task cycle, language focus'?","options":["Jane Willis","Michael Long","Peter Skehan","N. S. Prabhu"],"answer":0},{"id":48,"topic":"p4","type":"mcq","q":"Which activity is a TASK in Ellis's sense rather than an exercise?","options":["Planning a party menu within a budget and dietary limits","Matching ten food items with their pictures on a worksheet","Completing a gap-fill with the correct past simple forms","Transforming active sentences into the passive voice"],"answer":0},{"id":49,"topic":"p4","type":"ms","q":"Which of the following are Ellis's four core criteria of a task?","options":["Meaning is primary rather than linguistic form","A gap creates a genuine need to communicate","Learners rely on their own linguistic resources","There is a clearly defined non-linguistic outcome","The target structure is pre-taught and displayed","The activity ends with a discrete-point grammar test"],"answer":[0,1,2,3]},{"id":50,"topic":"p4","type":"mcq","q":"Ellis's criterion 'learners rely on their own resources' means that learners…","options":["choose whatever language they need to complete the task","must use the structure pre-taught at the start of class","work alone without any help from classmates or teacher","may use only the words printed on the task worksheet"],"answer":0},{"id":51,"topic":"p4","type":"mcq","q":"Which feature makes an outcome 'non-linguistic' in Ellis's criteria?","options":["It can be evaluated independently of language correctness","It requires learners to display the target grammar rule","It is achieved only through accurate pronunciation","It consists of a completed transformation worksheet"],"answer":0},{"id":52,"topic":"p4","type":"mcq","q":"What is the correct order of the sub-stages within Willis's Task Cycle?","options":["Task → Planning → Report","Planning → Task → Report","Report → Task → Planning","Task → Report → Planning"],"answer":0},{"id":53,"topic":"p4","type":"tf","q":"During the Report stage, the teacher should avoid intrusive corrections while groups present their outcomes.","options":["True","False"],"answer":0},{"id":54,"topic":"p4","type":"mcq","q":"According to research cited in the lecture, dedicated planning time before the report significantly enhances…","options":["the accuracy and complexity of learners' language","the speed of finishing the task ahead of others","the amount of teacher talking time in the lesson","the number of new grammar rules presented in class"],"answer":0},{"id":55,"topic":"p4","type":"mcq","q":"In the Analysis part of Language Focus, the teacher guides learners to discover rules inductively using…","options":["examples from the students' own reports and inputs","a rule box presented before any communication","translation of twenty isolated textbook sentences","a list of exceptions memorised for the next test"],"answer":0},{"id":56,"topic":"p4","type":"ms","q":"Which types of scaffolding are described in the lecture?","options":["Verbal: simplified speech, repetition and recasting","Visual: images, gestures, realia and graphic organisers","Procedural: the 'I do, We do, You do' lesson structure","Textual: sentence starters, word banks and glossaries","Financial: paying learners for each correct utterance","Punitive: removing points for every error made aloud"],"answer":[0,1,2,3]},{"id":57,"topic":"c1","type":"mcq","q":"In Deterding et al.'s (2011) framework, gamification is located in which cell?","options":["Parts of a game + gaming (goal-directed rules)","Whole game + gaming (a complete serious game)","Parts of a game + playing (free exploration)","Whole game + playing (a toy without a goal)"],"answer":0},{"id":58,"topic":"c1","type":"mcq","q":"In the same framework, a complete play object with no imposed goal (e.g., a toy) belongs to…","options":["whole + playing","whole + gaming","parts + playing","parts + gaming"],"answer":0},{"id":59,"topic":"c1","type":"tf","q":"A playful worksheet with a funny design is automatically gamification.","options":["True","False"],"answer":1},{"id":60,"topic":"c1","type":"mcq","q":"Which definition of gamification matches the chapter?","options":["The use of game design elements in non-game contexts","The use of complete games as the medium of learning","The replacement of instruction with free playful activity","The design of commercial games for entertainment purposes"],"answer":0},{"id":61,"topic":"c1","type":"mcq","q":"What is the decisive property of gamification according to the chapter?","options":["Remove the points and the exercise still remains","Remove the game and no lesson is left at all","The win state cannot be reached without language","The rules must be explainable in under a minute"],"answer":0},{"id":62,"topic":"c1","type":"mcq","q":"A teacher deletes the game layer and a coherent language activity remains. According to the removal test, the activity is…","options":["gamification — a removable motivational layer","game-based learning — the game carries the task","a serious game — a whole game with a purpose","playful design — a playful touch without goals"],"answer":0},{"id":63,"topic":"c1","type":"ms","q":"Which elements are listed as typical gamification components added to existing activities?","options":["Points, badges and level ladders","Progress bars and leaderboards","Quests, timers and team roles","Asymmetric hidden witness cards","A win condition tied to language","An alibi verified in past tense"],"answer":[0,1,2]},{"id":64,"topic":"c1","type":"mcq","q":"Which outcome passes the WIN-STATE test described in the chapter?","options":["Solving the case before the other detective teams","Earning a score attached to a completed worksheet","Collecting stickers for attendance and compliance","Finishing homework to keep a daily app streak alive"],"answer":0},{"id":65,"topic":"c1","type":"mcq","q":"The ESSENTIALNESS test asks whether…","options":["learners can reach the win state without the target language","the game can be removed without destroying the lesson","the teacher can explain all the rules in sixty seconds","learners enjoy the game enough to want to play again"],"answer":0},{"id":66,"topic":"c1","type":"tf","q":"According to the chapter, gamification can repair weak instruction if the reward layer is attractive enough.","options":["True","False"],"answer":1},{"id":67,"topic":"c1","type":"mcq","q":"Loschky and Bley-Vroman's (1993) distinction, borrowed for the essentialness test, is…","options":["task-naturalness, task-utility, task-essentialness","task-difficulty, task-complexity, task-accuracy","pre-task, task cycle, post-task language focus","input-naturalness, input-utility, input-frequency"],"answer":0},{"id":68,"topic":"c1","type":"mcq","q":"Using Minecraft or Werewolf unmodified, with pre- and post-play tasks added by the teacher, is…","options":["game-enhanced learning, a branch of GBL","gamification of a vernacular classroom","a serious game designed for education","playful design without any goal structure"],"answer":0},{"id":69,"topic":"c1","type":"mcq","q":"What unites both branches of game-based learning according to the chapter?","options":["The language is generated by the game's own demands","The game is purchased from a commercial publisher","Points and badges are attached to every activity","The teacher designs a new game for every lesson"],"answer":0},{"id":70,"topic":"c1","type":"tf","q":"The 'lusory attitude' (Suits) means voluntarily accepting arbitrary rules so that the activity becomes possible.","options":["True","False"],"answer":0},{"id":71,"topic":"c1","type":"mcq","q":"Which trio lists typical failure modes of GAMIFICATION from the comparison table?","options":["Pointsification, reward dependence, ranking anxiety","Rules overhead, downtime, the game eats the lesson","Cultural opacity, weak scaffolding, lost win states","Fossilisation, avoidance strategies, shallow input"],"answer":0},{"id":72,"topic":"c1","type":"ms","q":"According to the side-by-side comparison, which statements about GBL (not gamification) are correct?","options":["The learner acts as a player who makes decisions","Language lives in the mechanic of the game itself","Preparation cost is high the first time, then lower","The unit of design is the motivational layer only","Typical evidence is participation and completion"],"answer":[0,1,2]},{"id":73,"topic":"c2","type":"mcq","q":"The term 'serious games' is usually traced to…","options":["Clark Abt's book Serious Games (1970)","Gee's book on video games (2003)","Prensky's digital natives (2001)","Michael and Chen's mapping (2006)"],"answer":0},{"id":74,"topic":"c2","type":"mcq","q":"'Serious' in 'serious games' describes…","options":["the purpose of the game, not its tone","the difficulty of the game's challenges","the absence of humour in the design","the adult age of the target players"],"answer":0},{"id":75,"topic":"c2","type":"tf","q":"In the LM-GM framework (Arnab et al., 2015), a game mechanic that cannot be mapped to a learning mechanic should be cut as decoration.","options":["True","False"],"answer":0},{"id":76,"topic":"c2","type":"mcq","q":"What design failure is nicknamed 'chocolate-covered broccoli'?","options":["A fun generic mechanic with language bolted on as interruption","A serious shell with no game tension or meaningful decisions","A game whose rules take longer to explain than the lesson","A narrative that is culturally opaque for the learner group"],"answer":0},{"id":77,"topic":"c2","type":"mcq","q":"Habgood and Ainsworth's principle of intrinsic integration requires that…","options":["getting better at the game means getting better at the language","the game rewards every correct answer with attractive points","the fantasy world is unrelated to the skill being learned","language questions interrupt the game at regular intervals"],"answer":0},{"id":78,"topic":"c2","type":"mcq","q":"What caveat does the chapter add to justifications of GBL based on Prensky's 'digital natives'?","options":["The empirical basis for a generational cognitive shift is weak","The argument applies only to learners born before the year 2001","The argument was confirmed by longitudinal classroom research","The effect is real but limited to commercial video game genres"],"answer":0},{"id":79,"topic":"c2","type":"ms","q":"Which learning principles does Gee (2003) say good games embody?","options":["A projected identity — you are the detective, not a student","Situated meaning — words are tied to actions and images","A psychosocial moratorium — failure is cheap and repeatable","Information given only after the final examination passes","Public ranking of every learner by their total points","Tangible rewards promised before any effort is made"],"answer":[0,1,2]},{"id":80,"topic":"c3","type":"mcq","q":"In Werbach and Hunter's (2012) model, points, badges and leaderboards are…","options":["components — the visible objects of gamification","mechanics — the processes generating engagement","dynamics — the emergent experience of players","narratives — the story wrappers of a lesson"],"answer":0},{"id":81,"topic":"c3","type":"mcq","q":"According to the chapter, the real pedagogical leverage lies at which level?","options":["The mechanic level: what learners must DO","The component level: what learners can SEE","The dynamic level: what learners will FEEL","The graphic level: how the board will LOOK"],"answer":0},{"id":82,"topic":"c3","type":"tf","q":"Robertson's term 'pointsification' means taking the most superficial part of games and presenting it as the whole.","options":["True","False"],"answer":0},{"id":83,"topic":"c3","type":"mcq","q":"You score SPEED in a gamified retrieval activity. What language behaviour should you expect?","options":["Guessing and shallow retrieval of items","Careful, evidence-backed use of language","More self-correction and repair of errors","Helping teammates produce accurate forms"],"answer":0},{"id":84,"topic":"c3","type":"mcq","q":"What is the design difference between experience points (XP) and currency?","options":["Currency is spent on advantages and creates decisions","XP is spent on advantages and creates decisions","Currency is never spent and shows accumulated effort","XP can only be earned by the strongest player group"],"answer":0},{"id":85,"topic":"c3","type":"mcq","q":"According to the chapter, leaderboards are most damaging for…","options":["learners who are far from the top of the ranking","learners who are already near the top of the board","teachers who must update the scores every lesson","teams that share responsibility for their results"],"answer":0},{"id":86,"topic":"c3","type":"ms","q":"Which design rules for badges does the chapter recommend?","options":["Publish the criteria and attach the evidence","Prefer criteria about mastery to 'top three' norms","Use tiers to show progression instead of one award","Award twenty badges for simple clicking actions","Keep the criteria secret to preserve the surprise"],"answer":[0,1,2]},{"id":87,"topic":"c4","type":"mcq","q":"Which trio names the three basic psychological needs in self-determination theory?","options":["Competence, autonomy, relatedness","Challenge, curiosity, competition","Mastery, purpose, recognition","Points, badges, leaderboards"],"answer":0},{"id":88,"topic":"c4","type":"mcq","q":"On the SDT continuum, doing an activity 'to avoid guilt or protect my self-image' is…","options":["introjected regulation","external regulation","identified regulation","integrated regulation"],"answer":0},{"id":89,"topic":"c4","type":"tf","q":"Bartle's player types were validated as a psychometric instrument on large samples of school ESL learners.","options":["True","False"],"answer":1},{"id":90,"topic":"c4","type":"mcq","q":"According to Deci, Koestner and Ryan (1999), which rewards tend to undermine free-choice intrinsic motivation?","options":["Tangible rewards, expected and contingent on doing the task","Verbal praise that gives positive, informational feedback","Unexpected rewards that signal competence after the task","Feedback that shows the learner has mastered a new skill"],"answer":0},{"id":91,"topic":"c4","type":"mcq","q":"In Csikszentmihalyi's flow model, deep absorption arises when…","options":["challenge slightly exceeds the learner's current skill","challenge stays far below the learner's current skill","goals are vague and feedback arrives at the end of term","rewards are large enough to replace clear goal-setting"],"answer":0},{"id":92,"topic":"c4","type":"mcq","q":"What did Hanus and Fox's (2015) longitudinal classroom study find in the gamified condition?","options":["Declining intrinsic motivation and lower exam performance","Rising intrinsic motivation and higher exam performance","Stable motivation with sharply improved delayed recall","No change in motivation but strong gains in accuracy"],"answer":0},{"id":93,"topic":"c4","type":"ms","q":"Which criticisms of using Bartle's player types in school ESL lessons does the chapter state?","options":["The types are neither mutually exclusive nor exhaustive","The origin is informal synthesis, not a validated instrument","Assigning a child a type can become a self-fulfilling label","The types predict exam results with high statistical accuracy","The model was designed specifically for young ESL learners"],"answer":[0,1,2]},{"id":94,"topic":"c5","type":"mcq","q":"Thornbury's E-factor, used as a filter for game proposals, stands for…","options":["Economy, ease and efficacy","Engagement, energy, enjoyment","Evidence, evaluation, extension","Efficiency, effort, excitement"],"answer":0},{"id":95,"topic":"c5","type":"mcq","q":"A teacher starts planning from 'I want to use an escape room'. According to Principle 1, the teacher should…","options":["start again from the objective and the evidence","buy a ready-made escape room kit for the class","add points and badges to the escape room idea","ask the learners to design the puzzles alone"],"answer":0},{"id":96,"topic":"c5","type":"tf","q":"Principle 7 recommends reusing the same shell with the same items after one week and after three weeks, and checking delayed retention.","options":["True","False"],"answer":0},{"id":97,"topic":"c5","type":"mcq","q":"Which move makes the target language essential in a game, per Principle 2?","options":["Adding a verification gate: claims must be evidenced","Adding a public leaderboard with individual ranking","Adding a decorative story about aliens and planets","Adding extra points for finishing the task quickly"],"answer":0},{"id":98,"topic":"c5","type":"mcq","q":"According to the lesson-placement table, which slot should a game NEVER occupy?","options":["The slot where new language is presented and consolidated","The warm-up slot for retrieval of last week's chunks","The freer production slot for negotiation and trading","The review slot for recycling old and new lexical sets"],"answer":0},{"id":99,"topic":"c5","type":"mcq","q":"In Nation's four strands, games mostly serve…","options":["fluency development and meaning-focused output","language-focused learning and deliberate study","meaning-focused input and extensive reading","translation practice and discrete-point testing"],"answer":0},{"id":100,"topic":"c5","type":"ms","q":"Which of the six reusable shells are listed in the chapter?","options":["Auction for judgement, risk and justification","Detective / information gap with asymmetric cards","Trading / collection sets completed over weeks","Public individual ranking of weekly test scores","Silent reading of the textbook without any goal","Choral translation of dialogues into the L1"],"answer":[0,1,2]}];
+
+const TOPICS = {
+  p1:{label:"SLA Hypotheses", part:"Part 1"},
+  p2:{label:"Modern Approaches", part:"Part 2"},
+  p3:{label:"The Nature of Vocabulary & Grammar", part:"Part 3"},
+  p4:{label:"Task-Based Language Teaching", part:"Part 4"},
+  c1:{label:"Play, Games, Gamification & GBL", part:"Part 5 · Ch. 1"},
+  c2:{label:"Serious Games & GBL", part:"Part 5 · Ch. 2"},
+  c3:{label:"Anatomy of Game Mechanics", part:"Part 5 · Ch. 3"},
+  c4:{label:"Motivation", part:"Part 5 · Ch. 4"},
+  c5:{label:"Lesson Integration", part:"Part 5 · Ch. 5"}
+};
+
+const SECTIONS = [
+  {title:"SLA Hypotheses", sub:"Part 1", topics:["p1"]},
+  {title:"Modern Approaches", sub:"Part 2", topics:["p2"]},
+  {title:"The Nature of Vocabulary & Grammar", sub:"Part 3", topics:["p3"]},
+  {title:"Task-Based Language Teaching", sub:"Part 4", topics:["p4"]},
+  {title:"Play, Games, Gamification & GBL", sub:"Part 5 · Chapter 1", topics:["c1"]},
+  {title:"Serious Games & Game Mechanics", sub:"Part 5 · Chapters 2–3", topics:["c2","c3"]},
+  {title:"Motivation & Lesson Integration", sub:"Part 5 · Chapters 4–5", topics:["c4","c5"]}
+];
+
+const TYPE_META = {
+  mcq:{name:"Multiple choice", hint:""},
+  tf:{name:"True / False", hint:""},
+  ms:{name:"Multiple answers", hint:"Select all correct options — 1 point only for an exactly correct selection."}
+};
+
+/* ================= STATE ================= */
+let orders = {};      // qid -> array of original option indices in display order
+let answers = {};     // qid -> array of ORIGINAL option indices selected
+let sectionIdx = 0;
+let secQuestions = [];
+
+const $ = id => document.getElementById(id);
+
+function shuffle(a){
+  const arr = a.slice();
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function buildOrders(){
+  orders = {};
+  QUESTIONS.forEach(q=>{
+    const idx = q.options.map((_,i)=>i);
+    orders[q.id] = (q.type==="tf") ? idx : shuffle(idx);
+  });
+}
+
+function buildSections(){
+  secQuestions = SECTIONS.map(s => QUESTIONS.filter(q => s.topics.includes(q.topic)));
+}
+
+/* ================= START SCREEN ================= */
+function renderTopicsGrid(){
+  const counts = {};
+  QUESTIONS.forEach(q => counts[q.topic]=(counts[q.topic]||0)+1);
+  $("topics-grid").innerHTML = Object.keys(TOPICS).map(k =>
+    `<div class="topic-line"><span>${TOPICS[k].part} — ${TOPICS[k].label}</span><em>${counts[k]} q.</em></div>`
+  ).join("");
+}
+
+/* ================= TEST RENDER ================= */
+function renderPills(){
+  $("pills").innerHTML = SECTIONS.map((s,i)=>{
+    const qs = secQuestions[i];
+    const done = qs.filter(q=>answers[q.id] && answers[q.id].length>0).length;
+    const cls = (i===sectionIdx?" active":"") + (done===qs.length?" done":"");
+    return `<button type="button" class="pill${cls}" data-sec="${i}">${i+1}. ${s.title}<small>${done}/${qs.length}</small></button>`;
+  }).join("");
+  $("pills").querySelectorAll(".pill").forEach(p=>{
+    p.addEventListener("click",()=>{ goToSection(parseInt(p.dataset.sec,10)); });
+  });
+}
+
+function optionRow(q, displayPos){
+  const orig = orders[q.id][displayPos];
+  const text = q.options[orig];
+  const sel = (answers[q.id]||[]).includes(orig);
+  const isMs = q.type==="ms";
+  const inputType = isMs ? "checkbox" : "radio";
+  const letter = q.type==="tf" ? (orig===0?"T":"F") : String.fromCharCode(65+displayPos);
+  const markContent = sel ? "✓" : letter;
+  return `<label class="opt${isMs?" square ms-opt":""}${sel?" sel":""}" data-q="${q.id}" data-orig="${orig}">
+    <input type="${inputType}" name="q${q.id}" ${sel?"checked":""}>
+    <span class="mark">${markContent}</span>
+    <span class="opt-text">${text}</span>
+  </label>`;
+}
+
+function renderSection(){
+  const s = SECTIONS[sectionIdx];
+  const qs = secQuestions[sectionIdx];
+  $("sec-kicker").textContent = `Section ${sectionIdx+1} of ${SECTIONS.length} · ${s.sub}`;
+  $("sec-title").textContent = s.title;
+  $("sec-sub").textContent = `${qs.length} questions · choose the best answer(s) according to the course materials`;
+
+  $("questions").innerHTML = qs.map(q=>{
+    const meta = TYPE_META[q.type];
+    const opts = orders[q.id].map((_,pos)=>optionRow(q,pos)).join("");
+    return `<div class="qcard" id="card-${q.id}">
+      <div class="qtop">
+        <span class="qnum">Q${q.id}</span>
+        <span class="qtype ${q.type}">${meta.name}</span>
+        <span class="qtopic">${TOPICS[q.topic].part} · ${TOPICS[q.topic].label}</span>
+      </div>
+      <div class="qtext">${q.q}</div>
+      ${meta.hint?`<div class="qhint">${meta.hint}</div>`:""}
+      <div class="opts">${opts}</div>
+    </div>`;
+  }).join("");
+
+  $("questions").querySelectorAll(".opt").forEach(el=>{
+    el.addEventListener("click", ev=>{
+      ev.preventDefault();
+      handlePick(parseInt(el.dataset.q,10), parseInt(el.dataset.orig,10));
+    });
+  });
+
+  $("btn-prev").disabled = sectionIdx===0;
+  $("btn-next").textContent = sectionIdx===SECTIONS.length-1 ? "Finish test ✓" : "Next section →";
+  updateNavInfo();
+  renderPills();
+}
+
+function handlePick(qid, orig){
+  const q = QUESTIONS.find(x=>x.id===qid);
+  if(q.type==="ms"){
+    const cur = answers[qid] ? answers[qid].slice() : [];
+    const at = cur.indexOf(orig);
+    if(at>=0) cur.splice(at,1); else cur.push(orig);
+    answers[qid] = cur;
+  } else {
+    answers[qid] = [orig];
+  }
+  // re-render just this card's options
+  const card = $("card-"+qid);
+  card.querySelector(".opts").innerHTML = orders[qid].map((_,pos)=>optionRow(q,pos)).join("");
+  card.querySelectorAll(".opt").forEach(el=>{
+    el.addEventListener("click", ev=>{
+      ev.preventDefault();
+      handlePick(parseInt(el.dataset.q,10), parseInt(el.dataset.orig,10));
+    });
+  });
+  updateProgress();
+  updateNavInfo();
+  renderPills();
+}
+
+function answeredCount(){
+  return QUESTIONS.filter(q=>answers[q.id] && answers[q.id].length>0).length;
+}
+
+function updateProgress(){
+  const n = answeredCount();
+  $("hbar-fill").style.width = (n/QUESTIONS.length*100)+"%";
+  $("hcount").textContent = `${n} / ${QUESTIONS.length} answered`;
+}
+
+function updateNavInfo(){
+  const qs = secQuestions[sectionIdx];
+  const done = qs.filter(q=>answers[q.id] && answers[q.id].length>0).length;
+  $("nav-info").textContent = `${done} of ${qs.length} answered in this section`;
+}
+
+function goToSection(i){
+  sectionIdx = Math.max(0, Math.min(SECTIONS.length-1, i));
+  renderSection();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ================= GRADING ================= */
+function isCorrect(q){
+  const a = answers[q.id] || [];
+  if(q.type==="ms"){
+    const want = q.answer.slice().sort((x,y)=>x-y);
+    const got = a.slice().sort((x,y)=>x-y);
+    return want.length===got.length && want.every((v,i)=>v===got[i]);
+  }
+  return a.length===1 && a[0]===q.answer;
+}
+
+function grade(){
+  let total = 0;
+  const byTopic = {}, byType = {};
+  Object.keys(TOPICS).forEach(k=>byTopic[k]={ok:0,n:0});
+  ["mcq","tf","ms"].forEach(k=>byType[k]={ok:0,n:0});
+  QUESTIONS.forEach(q=>{
+    const ok = isCorrect(q);
+    if(ok) total++;
+    byTopic[q.topic].n++; byType[q.type].n++;
+    if(ok){ byTopic[q.topic].ok++; byType[q.type].ok++; }
+  });
+  return {total, byTopic, byType};
+}
+
+function barClass(p){ return p>=0.75?"high":(p>=0.5?"mid":"low"); }
+
+function renderResult(){
+  const {total, byTopic, byType} = grade();
+  const pct = Math.round(total/QUESTIONS.length*100);
+
+  $("res-score").textContent = total;
+  const C = 2*Math.PI*62;
+  const fill = $("ring-fill");
+  fill.setAttribute("stroke-dasharray", `${C*pct/100} ${C}`);
+  fill.setAttribute("stroke", pct>=75?"#16a34a":(pct>=60?"#4f46e5":(pct>=40?"#d97706":"#dc2626")));
+
+  let band, cls, msg;
+  if(pct>=90){ band="Excellent"; cls="b-excellent"; msg="Outstanding command of the course materials — SLA theory, modern approaches, TBLT and game-based learning are all firmly in place."; }
+  else if(pct>=75){ band="Good"; cls="b-good"; msg="A solid result. Check the topic breakdown below to see which areas still have a few gaps worth revisiting."; }
+  else if(pct>=60){ band="Satisfactory"; cls="b-satisfactory"; msg="A passable result, but several topics need another pass. Use the breakdown below to target your revision."; }
+  else { band="Needs review"; cls="b-review"; msg="The materials need a systematic re-read. Start with the weakest topics in the breakdown below, then retake the test."; }
+  const bandEl = $("res-band");
+  bandEl.textContent = band; bandEl.className = "band "+cls;
+  $("res-title").textContent = `You scored ${total} / 100 points (${pct}%)`;
+  $("res-msg").textContent = msg;
+
+  const unanswered = QUESTIONS.length - answeredCount();
+  $("res-stats").innerHTML =
+    `<span class="stat"><b>${total}</b> correct</span>`+
+    `<span class="stat"><b>${QUESTIONS.length-total}</b> incorrect / missed</span>`+
+    `<span class="stat"><b>${unanswered}</b> unanswered</span>`;
+
+  $("breakdown-topics").innerHTML = Object.keys(TOPICS).map(k=>{
+    const t = byTopic[k], p = t.n? t.ok/t.n : 0;
+    return `<div class="brow">
+      <div class="blabel"><b>${TOPICS[k].label}</b><small>${TOPICS[k].part}</small></div>
+      <div class="bscore">${t.ok} / ${t.n}</div>
+      <div class="bbar"><i class="${barClass(p)}" style="width:${Math.round(p*100)}%"></i></div>
+    </div>`;
+  }).join("");
+
+  const typeNames = {mcq:"Multiple choice", tf:"True / False", ms:"Multiple answers"};
+  $("breakdown-types").innerHTML = ["mcq","tf","ms"].map(k=>{
+    const t = byType[k], p = t.n? t.ok/t.n : 0;
+    return `<div class="brow">
+      <div class="blabel"><b>${typeNames[k]}</b><small>${k==="ms"?"all-or-nothing scoring":"1 point each"}</small></div>
+      <div class="bscore">${t.ok} / ${t.n}</div>
+      <div class="bbar"><i class="${barClass(p)}" style="width:${Math.round(p*100)}%"></i></div>
+    </div>`;
+  }).join("");
+}
+
+/* ================= FLOW ================= */
+function showScreen(name){
+  $("screen-start").classList.toggle("hidden", name!=="start");
+  $("screen-test").classList.toggle("hidden", name!=="test");
+  $("screen-result").classList.toggle("hidden", name!=="result");
+  $("pills").classList.toggle("hidden", name!=="test");
+  $("btn-finish-top").classList.toggle("hidden", name!=="test");
+}
+
+function startTest(){
+  answers = {};
+  buildOrders();
+  sectionIdx = 0;
+  showScreen("test");
+  renderSection();
+  updateProgress();
+  window.scrollTo({top:0});
+}
+
+function tryFinish(){
+  const left = QUESTIONS.length - answeredCount();
+  if(left>0){
+    $("modal-text").textContent = `You still have ${left} unanswered question${left===1?"":"s"}. Unanswered questions score 0 points. You can go back and complete them, or finish now.`;
+    $("modal").classList.add("show");
+  } else {
+    finish();
+  }
+}
+
+function finish(){
+  $("modal").classList.remove("show");
+  showScreen("result");
+  renderResult();
+  window.scrollTo({top:0});
+}
+
+/* ================= WIRING ================= */
+buildSections();
+renderTopicsGrid();
+updateProgress();
+
+$("btn-start").addEventListener("click", startTest);
+$("btn-prev").addEventListener("click", ()=>goToSection(sectionIdx-1));
+$("btn-next").addEventListener("click", ()=>{
+  if(sectionIdx===SECTIONS.length-1) tryFinish();
+  else goToSection(sectionIdx+1);
+});
+$("btn-finish-top").addEventListener("click", tryFinish);
+$("btn-modal-back").addEventListener("click", ()=>$("modal").classList.remove("show"));
+$("btn-modal-finish").addEventListener("click", finish);
+$("btn-retake").addEventListener("click", startTest);
+$("btn-home").addEventListener("click", ()=>{ showScreen("start"); answers={}; updateProgress(); window.scrollTo({top:0}); });
+$("modal").addEventListener("click", ev=>{ if(ev.target===$("modal")) $("modal").classList.remove("show"); });
+</script>
+</body>
+</html>

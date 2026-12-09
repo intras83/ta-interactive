@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Методика преподавания английского языка — ELT Methodology</title>
+<meta name="description" content="Курс лекций по методике преподавания английского языка: гипотезы SLA, современные подходы, лексика и грамматика, TBLT, game-based learning и итоговый тест из 100 вопросов.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23182230'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='14' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EELT%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#182230; --navy-2:#1f2c3d; --navy-3:#24344a;
+    --gold:#c9a227; --gold-deep:#8a6d14; --gold-soft:#f7efd8;
+    --bg:#f3f4f8; --card:#ffffff; --ink:#1e2433; --muted:#5b6472; --line:#e4e7ee;
+    --radius:16px;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(700px 340px at 88% -10%, rgba(201,162,39,.22), transparent 65%),
+      radial-gradient(520px 300px at -8% 110%, rgba(201,162,39,.10), transparent 60%),
+      linear-gradient(160deg,#131c28 0%, var(--navy-2) 55%, var(--navy-3) 100%);
+    color:#f4f6fa;
+    border-bottom:3px solid var(--gold);
+  }
+  .hero .wrap{padding-top:56px;padding-bottom:44px;}
+  .kicker{
+    color:var(--gold);font-weight:700;font-size:12.5px;
+    text-transform:uppercase;letter-spacing:2.2px;
+  }
+  .hero h1{
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(30px,5vw,44px);line-height:1.18;
+    margin:12px 0 14px;max-width:820px;
+  }
+  .lede{color:#c3cbd8;font-size:17px;max-width:760px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .chip{
+    border:1px solid rgba(201,162,39,.55);color:#e8d9a0;
+    font-size:13px;font-weight:600;padding:5px 13px;border-radius:99px;
+    background:rgba(201,162,39,.08);
+  }
+  .hero-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .hero-nav a{
+    display:inline-block;padding:9px 18px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.28);color:#f4f6fa;
+    font-weight:600;font-size:14.5px;
+    transition:background .15s,color .15s,border-color .15s,transform .1s;
+  }
+  .hero-nav a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-1px);}
+  .hero-nav a.gold{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+  .hero-nav a.gold:hover{background:#dbb53a;}
+
+  /* ---------- sections ---------- */
+  main .wrap{padding-top:44px;padding-bottom:16px;}
+  section{margin-bottom:46px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;}
+  .sec-num{
+    font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold-deep);
+    background:var(--gold-soft);border:1px solid #e9dcae;border-radius:8px;padding:2px 10px;
+  }
+  .sec-head h2{font-family:var(--serif);font-size:26px;line-height:1.25;color:var(--navy);}
+  .sec-lede{color:var(--muted);font-size:15.5px;max-width:760px;margin-bottom:20px;}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
+  .card{
+    display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 18px;
+    box-shadow:0 3px 14px rgba(15,23,42,.05);
+    transition:transform .14s,box-shadow .14s,border-color .14s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.11);border-color:var(--acc);}
+  .card:focus-visible,.hero-nav a:focus-visible,.test-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+  .badge{
+    background:var(--soft);color:var(--acc);
+    font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+    padding:4px 10px;border-radius:8px;white-space:nowrap;
+  }
+  .kind{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;}
+  .card-title{
+    font-family:var(--serif);font-size:19px;line-height:1.32;color:var(--navy);
+    margin-bottom:8px;
+  }
+  .card-desc{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+  .go{
+    margin-top:auto;font-weight:700;font-size:14px;color:var(--acc);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .go .arr{transition:transform .14s;display:inline-block;}
+  .card:hover .go .arr{transform:translateX(4px);}
+
+  /* ---------- test ---------- */
+  .test-card{
+    display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+    background:
+      radial-gradient(460px 220px at 95% 0%, rgba(201,162,39,.20), transparent 65%),
+      linear-gradient(150deg,#141d29, var(--navy-2) 60%, var(--navy-3));
+    color:#f4f6fa;border:1px solid #2c3d54;border-left:5px solid var(--gold);
+    border-radius:var(--radius);padding:28px 30px;
+    box-shadow:0 10px 28px rgba(15,23,42,.18);
+    transition:transform .14s,box-shadow .14s;
+  }
+  .test-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,23,42,.26);}
+  .test-num{font-family:var(--serif);font-size:58px;font-weight:700;color:var(--gold);line-height:1;}
+  .test-num small{display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#c3cbd8;margin-top:6px;}
+  .test-body{flex:1;min-width:240px;}
+  .test-body h3{font-family:var(--serif);font-size:23px;margin-bottom:6px;}
+  .test-body p{color:#c3cbd8;font-size:14.5px;max-width:560px;}
+  .test-btn{
+    background:var(--gold);color:var(--navy);font-weight:800;font-size:15px;
+    padding:13px 26px;border-radius:11px;white-space:nowrap;
+    box-shadow:0 6px 18px rgba(201,162,39,.35);
+    transition:background .15s,transform .1s;
+  }
+  .test-card:hover .test-btn{background:#dbb53a;}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);background:#fff;}
+  footer .wrap{padding:22px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;}
+  footer p{font-size:13.5px;color:var(--muted);}
+  footer .fbrand{font-family:var(--serif);font-weight:700;color:var(--navy);}
+  footer .fbrand span{color:var(--gold-deep);}
+
+  @media (max-width:640px){
+    .hero .wrap{padding-top:40px;padding-bottom:34px;}
+    .test-card{padding:24px 22px;gap:18px;}
+    .test-num{font-size:46px;}
+    .sec-head h2{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker" lang="en">English Language Teaching Methodology</p>
+    <h1>Методика преподавания английского языка</h1>
+    <p class="lede">Курс лекций о том, как усваивается второй язык и как строить обучение: от гипотез SLA и современных подходов к лексике и грамматике — до обучения через задачи (TBLT) и игровых механик на уроке.</p>
+    <div class="chips">
+      <span class="chip">6 частей · 10 материалов</span>
+      <span class="chip">Лекции на английском языке</span>
+      <span class="chip">Итоговый тест · 100 вопросов</span>
+    </div>
+    <nav class="hero-nav" aria-label="Разделы курса">
+      <a href="#lectures">Лекции · Части 1–4</a>
+      <a href="#gbl">Часть 5 · Game-Based Learning</a>
+      <a class="gold" href="#test">Итоговый тест →</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- ============ Части 1–4 ============ -->
+    <section id="lectures" aria-labelledby="lectures-h">
+      <div class="sec-head"><span class="sec-num">01</span><h2 id="lectures-h">Основные лекции · Части 1–4</h2></div>
+      <p class="sec-lede">Теоретический фундамент курса: как работает усвоение языка, какие подходы предлагает современная методика и как устроены лексика, грамматика и урок на основе задач.</p>
+      <div class="grid">
+
+        <a class="card" style="--acc:#8a6d14;--soft:#f7efd8;" href="Part%201%20SLA_Hypotheses.html">
+          <div class="card-top"><span class="badge">Часть 1</span><span class="kind">Лекция</span></div>
+          <h3 class="card-title" lang="en">SLA Hypotheses</h3>
+          <p class="card-desc">Четыре гипотезы усвоения второго языка: input, output, interaction и noticing — Krashen, Swain, Long и Schmidt.</p>
+          <span class="go">Открыть <span class="arr">→</span></span>
+        </a>
+
+        <a class="card" style="--acc:#4f46e5;--soft:#eef0ff;" href="Part%202%20Modern%20approaches.html">
+          <div class="card-top"><span class="badge">Часть 2</span><span class="kind">Лекция</span></div>
+          <h3 class="card-title" lang="en">Modern Approaches</h3>
+          <p class="card-desc">Form-focused instruction, лексический подход, когнитивная грамматика и роль родного языка в обучении.</p>
+          <span class="go">Открыть <span class="arr">→</span></span>
+        </a>
+
+        <a class="card" style="--acc:#0f766e;--soft:#e6f7f4;" href="Part%203%20Nature%20of%20V%20and%20G.html">
+          <div class="card-top"><span class="badge">Часть 3</span><span class="kind">Лекция + практика</span></div>
+          <h3 class="card-title" lang="en">The Nature of Vocabulary and Grammar</h3>
+          <p class="card-desc">Два способа учить слова, два вида грамматического знания, грамматика как продукт и как выбор. Разбор упражнений и задания для самопроверки с ключами.</p>
+          <span class="go">Открыть <span class="arr">→</span></span>
+        </a>
+
+        <a class="card" style="--acc:#b45309;--soft:#fdf3e3;" href="Part%204%20TBLT.html">
+          <div class="card-top"><span class="badge">Часть 4</span><span class="kind">Лекция</span></div>
+          <h3 class="card-title" lang="en">Task-Based Language Teaching (TBLT)</h3>
+          <p class="card-desc">От PPP к обучению через коммуникативные задачи: чем task отличается от exercise, принципы TBLT и структура урока.</p>
+          <span class="go">Открыть <span class="arr">→</span></span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ============ Часть 5 ============ -->
+    <section id="gbl" aria-labelledby="gbl-h">
+      <div class="sec-head"><span class="sec-num">02</span><h2 id="gbl-h">Часть 5 · Game-Based Learning</h2></div>
+      <p class="sec-lede">Пять глав о том, как игра работает на обучение: от ключевых понятий и игровых механик до готовых приёмов для уроков лексики и грамматики.</p>
+      <div class="grid">
+
+        <a class="card" style="--acc:#7c3aed;--soft:#f1ebfe;" href="Part%205%20Chapter_1_Play_Games_Gamification_and_GBL.html">
+          <div class="card-top"><span class="badge">Глава 1</span><span class="kind">Лекция</span></div>
+          <h3 class="card-title" lang="en">Play, Games, Gamification and Game-Based Learning</h3>
+          <p class="card-desc">Ключевые понятия и различия: play, games, геймификация и обучение на основе игр.</p>
+          <span class="go">Открыть <span class="arr">→</span></span>
+        </a>
+
+        <a class="card" style="--acc:#7c3aed;--soft:#f1ebfe;" href="Part%205%20Chapter_2_Serious_Games_and_GBL.html">
+          <div class="card-top"><span class="badge">Глава 2</span><span class="kind">Конспект</span></div>
+          <h3 class="card-title" lang="en">Serious Games and Game-Based Learning</h3>
+          <p class="card-desc">Серьёзные игры и GBL: как спроектировать баланс между игрой и учебной целью.</p>
+          <span class="go">Открыть <span class="arr">→</span></span>
+        </a>
+
+        <a class="card" style="--acc:#7c3aed;--soft:#f1ebfe;" href="Part%205%20Chapter_3_Game_Mechanics.html">
+          <div class="card-top"><span class="badge">Глава 3</span><span class="kind">Конспект</span></div>
+          <h3 class="card-title" lang="en">Anatomy of Game Mechanics</h3>
+          <p class="card-desc">Анатомия игровых механик: очки, бейджи, лидерборды и нарратив.</p>
+          <span class="go">Открыть <span class="arr">→</span></span>
+        </a>
+
+        <a class="card" style="--acc:#7c3aed;--soft:#f1ebfe;" href="Part%205%20Chapter_4_Motivation.html">
+          <div class="card-top"><span class="badge">Глава 4</span><span class="kind">Конспект</span></div>
+          <h3 class="card-title" lang="en">Motivation</h3>
+          <p class="card-desc">Мотивация и игры: что на самом деле говорят исследования.</p>
+          <span class="go">Открыть <span class="arr">→</span></span>
+        </a>
+
+        <a class="card" style="--acc:#7c3aed;--soft:#f1ebfe;" href="Part%205%20Chapter_5_Lesson_Integration.html">
+          <div class="card-top"><span class="badge">Глава 5</span><span class="kind">Конспект</span></div>
+          <h3 class="card-title" lang="en">Integrating Game Elements into Routine Lessons</h3>
+          <p class="card-desc">От принципов к практике: как встроить игровые элементы в обычные уроки лексики и грамматики.</p>
+          <span class="go">Открыть <span class="arr">→</span></span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ============ Часть 6 ============ -->
+    <section id="test" aria-labelledby="test-h">
+      <div class="sec-head"><span class="sec-num">03</span><h2 id="test-h">Проверьте себя · Часть 6</h2></div>
+      <p class="sec-lede">Финальный шаг курса — итоговый онлайн-тест по всем изученным темам.</p>
+
+      <a class="test-card" href="Part%206%20ELT_Methodology_Online_Test.html">
+        <div class="test-num">100<small>вопросов</small></div>
+        <div class="test-body">
+          <h3 lang="en">ELT Methodology — Online Test</h3>
+          <p>Итоговая проверка по всему курсу: SLA, современные подходы, лексика и грамматика, TBLT и game-based learning. Разные форматы вопросов и прогресс по ходу теста.</p>
+        </div>
+        <span class="test-btn">Пройти тест →</span>
+      </a>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fbrand" lang="en">ELT <span>Methodology</span></p>
+    <p>Учебные материалы курса · Части 1–6</p>
+  </div>
+</footer>
+
+</body>
+</html>
